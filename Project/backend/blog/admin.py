@@ -4,7 +4,7 @@ from .models import Post, Comment
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
     list_display = ('id', 'title', 'author', 'created_at', 'total_likes')
-    filter_horizontal = ('likes',)  # для удобства
+    filter_horizontal = ('likes',) 
 
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
