@@ -1,9 +1,7 @@
-# blog/migrations/0002_add_mock_data.py
 from django.db import migrations
-from django.contrib.auth import get_user_model
 
 def create_mock_data(apps, schema_editor):
-    User = get_user_model()
+    User = apps.get_model('auth', 'User')
     Post = apps.get_model('blog', 'Post')
     Comment = apps.get_model('blog', 'Comment')
 
@@ -15,7 +13,6 @@ def create_mock_data(apps, schema_editor):
             'is_superuser': False
         }
     )
-
     post1 = Post.objects.create(
         title='Первый пост',
         content='Содержимое первого поста',
@@ -43,13 +40,12 @@ def create_mock_data(apps, schema_editor):
         content='Жду продолжения'
     )
 
-    # Добавим лайки
     post1.likes.add(user)
     post2.likes.add(user)
 
 def remove_mock_data(apps, schema_editor):
-    """Откат: удаляем созданные данные (по желанию)"""
-    User = get_user_model()
+    """Откат: удаляем созданные данные."""
+    User = apps.get_model('auth', 'User')
     Post = apps.get_model('blog', 'Post')
     Comment = apps.get_model('blog', 'Comment')
     User.objects.filter(username='testuser').delete()

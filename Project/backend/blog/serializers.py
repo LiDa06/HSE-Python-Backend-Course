@@ -7,6 +7,13 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = ['id', 'username', 'email']
 
+class PostLightSerializer(serializers.ModelSerializer):
+    author = UserSerializer(read_only=True)
+
+    class Meta:
+        model = Post
+        fields = ['id', 'title', 'author']
+
 class PostSerializer(serializers.ModelSerializer):
     author = UserSerializer(read_only=True)
     total_likes = serializers.IntegerField(read_only=True)
